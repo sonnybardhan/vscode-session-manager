@@ -1,0 +1,156 @@
+{
+  "name": "vsc-session-manager",
+  "displayName": "Session Manager",
+  "description": "Save and restore groups of open editor tabs as named sessions",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "session",
+    "tabs",
+    "workspace",
+    "save",
+    "restore"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sessionManager.saveSession",
+        "title": "Save Current Session",
+        "category": "Session Manager",
+        "icon": "$(save)"
+      },
+      {
+        "command": "sessionManager.restoreSession",
+        "title": "Restore Session",
+        "category": "Session Manager",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "sessionManager.deleteSession",
+        "title": "Delete Session",
+        "category": "Session Manager",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sessionManager.renameSession",
+        "title": "Rename Session",
+        "category": "Session Manager",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "sessionManager.refreshSessions",
+        "title": "Refresh Sessions",
+        "category": "Session Manager",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sessionManager",
+          "title": "Session Manager",
+          "icon": "resources/icons/session.svg"
+        }
+      ]
+    },
+    "views": {
+      "sessionManager": [
+        {
+          "id": "sessionManagerView",
+          "name": "Sessions",
+          "contextualTitle": "Session Manager"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "sessionManagerView",
+        "contents": "No sessions saved yet.\n[Save Current Session](command:sessionManager.saveSession)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sessionManager.saveSession",
+          "when": "view == sessionManagerView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sessionManager.refreshSessions",
+          "when": "view == sessionManagerView",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sessionManager.restoreSession",
+          "when": "view == sessionManagerView && viewItem == session",
+          "group": "inline@1"
+        },
+        {
+          "command": "sessionManager.deleteSession",
+          "when": "view == sessionManagerView && viewItem == session",
+          "group": "inline@2"
+        },
+        {
+          "command": "sessionManager.renameSession",
+          "when": "view == sessionManagerView && viewItem == session",
+          "group": "context@1"
+        },
+        {
+          "command": "sessionManager.restoreSession",
+          "when": "view == sessionManagerView && viewItem == session",
+          "group": "context@2"
+        },
+        {
+          "command": "sessionManager.deleteSession",
+          "when": "view == sessionManagerView && viewItem == session",
+          "group": "context@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "sessionManager.saveSession"
+        },
+        {
+          "command": "sessionManager.restoreSession",
+          "when": "false"
+        },
+        {
+          "command": "sessionManager.deleteSession",
+          "when": "false"
+        },
+        {
+          "command": "sessionManager.renameSession",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "npm run check-types && node esbuild.js",
+    "check-types": "tsc --noEmit",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "npm run package",
+    "package": "npm run check-types && node esbuild.js --production",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/uuid": "^9.x",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.19.x",
+    "typescript": "^5.3.x"
+  },
+  "dependencies": {
+    "uuid": "^9.x"
+  }
+}
