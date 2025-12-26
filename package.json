@@ -3,7 +3,13 @@
   "displayName": "Session Manager",
   "description": "Save and restore groups of open editor tabs as named sessions",
   "version": "0.1.0",
-  "publisher": "your-publisher-name",
+  "publisher": "AbhirupBardhan",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR-USERNAME/vsc-session-manager"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
